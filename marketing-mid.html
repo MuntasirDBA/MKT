@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marketing Mid — Study Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f0e0c;
+    --paper: #f5f0e8;
+    --cream: #ede7d9;
+    --accent: #c8391a;
+    --gold: #b8922a;
+    --muted: #7a7060;
+    --rule: #c9c0ae;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 48px 32px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: 'MARKETING';
+    position: absolute;
+    right: -20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Playfair Display', serif;
+    font-size: 120px;
+    font-weight: 900;
+    opacity: 0.04;
+    letter-spacing: -4px;
+    white-space: nowrap;
+  }
+  .header-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 6vw, 56px);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -1px;
+  }
+  header h1 span { color: var(--gold); }
+  .header-sub {
+    margin-top: 12px;
+    font-size: 13px;
+    color: #8a8070;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 1px;
+  }
+
+  /* CHAPTER NAV */
+  .chapter-nav {
+    display: flex;
+    gap: 8px;
+    padding: 20px 32px;
+    background: var(--cream);
+    border-bottom: 1px solid var(--rule);
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .ch-btn {
+    background: transparent;
+    border: 1.5px solid var(--rule);
+    color: var(--muted);
+    padding: 6px 16px;
+    border-radius: 2px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all .2s;
+  }
+  .ch-btn:hover, .ch-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+  }
+
+  /* MAIN */
+  main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  /* CHAPTER BLOCK */
+  .chapter {
+    margin-bottom: 56px;
+    animation: fadeUp .4s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .chapter-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .chapter-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    font-weight: 900;
+    color: var(--accent);
+    line-height: 1;
+    min-width: 48px;
+  }
+  .chapter-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -.3px;
+  }
+
+  /* TOPIC CARD */
+  .topic {
+    margin-bottom: 4px;
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    overflow: hidden;
+    background: white;
+  }
+  .topic-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    cursor: pointer;
+    user-select: none;
+    transition: background .15s;
+  }
+  .topic-header:hover { background: var(--cream); }
+  .topic-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--gold);
+    letter-spacing: 1px;
+    min-width: 28px;
+  }
+  .topic-title {
+    flex: 1;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: .1px;
+  }
+  .topic-arrow {
+    font-size: 10px;
+    color: var(--muted);
+    transition: transform .25s;
+  }
+  .topic.open .topic-arrow { transform: rotate(180deg); }
+
+  .topic-body {
+    display: none;
+    padding: 0 18px 18px 60px;
+    font-size: 13.5px;
+    color: #3a3530;
+    line-height: 1.8;
+  }
+  .topic.open .topic-body { display: block; }
+
+  /* CONTENT STYLES */
+  .def {
+    font-family: 'Playfair Display', serif;
+    font-size: 14.5px;
+    font-style: italic;
+    color: var(--ink);
+    border-left: 3px solid var(--accent);
+    padding-left: 14px;
+    margin-bottom: 14px;
+  }
+  .points { list-style: none; margin: 0; padding: 0; }
+  .points li {
+    padding: 5px 0 5px 16px;
+    position: relative;
+    border-bottom: 1px dashed var(--rule);
+    font-size: 13px;
+  }
+  .points li:last-child { border-bottom: none; }
+  .points li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .points li strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .sub-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin: 12px 0 6px;
+  }
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .tag {
+    background: var(--cream);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    padding: 3px 10px;
+    font-size: 12px;
+    font-family: 'DM Mono', monospace;
+    color: var(--muted);
+  }
+  .tag.red { background: #fdf0ee; border-color: #e8b0a5; color: var(--accent); }
+  .tag.gold { background: #fdf8ee; border-color: #e0cc8a; color: var(--gold); }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    margin-top: 10px;
+  }
+  th {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 7px 12px;
+    text-align: left;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    font-weight: 400;
+  }
+  td {
+    padding: 7px 12px;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+  }
+  tr:nth-child(even) td { background: var(--cream); }
+
+  .box {
+    background: var(--cream);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--gold);
+    border-radius: 2px;
+    padding: 12px 14px;
+    font-size: 13px;
+    margin-top: 10px;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 24px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    border-top: 1px solid var(--rule);
+    letter-spacing: 1px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-label">BBA — Mid Term Preparation</div>
+  <h1>Marketing <span>Mid</span></h1>
+  <div class="header-sub">Chapter 1 – 5 &nbsp;|&nbsp; Md. Muntasir Hossain &nbsp;|&nbsp; BAUST</div>
+</header>
+
+<nav class="chapter-nav">
+  <button class="ch-btn active" onclick="scrollTo('ch1')">Ch.1 Intro</button>
+  <button class="ch-btn" onclick="scrollTo('ch2')">Ch.2 Strategy</button>
+  <button class="ch-btn" onclick="scrollTo('ch3')">Ch.3 Environment</button>
+  <button class="ch-btn" onclick="scrollTo('ch4')">Ch.4 Behaviour</button>
+  <button class="ch-btn" onclick="scrollTo('ch5')">Ch.5 Segmentation</button>
+</nav>
+
+<main>
+
+<!-- ═══════════════════════ CHAPTER 1 ═══════════════════════ -->
+<section class="chapter" id="ch1">
+  <div class="chapter-header">
+    <div class="chapter-num">01</div>
+    <div class="chapter-title">Introduction to Marketing</div>
+  </div>
+
+  <!-- 1. What is Marketing -->
+  <div class="topic">
+    <div class="topic-header" onclick="toggle(this)">
+      <span class="topic-num">1.1</span>
+      <span class="topic-title">What is Marketing?</span>
+      <span class="topic-arrow">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="def">Marketing is the process by which companies create value for customers and build strong customer relationships in order to capture value from customers in return.</div>
+      <ul class="points">
+        <li><strong>Simple definition:</strong> Meeting needs profitably.</li>
+        <li><strong>AMA definition:</strong> Activity, set of institutions, and processes for creating, communicating, delivering, and exchanging offerings that have value.</li>
+        <li><strong>Goal:</strong> Attract new customers by superior value + retain existing ones through satisfaction.</li>
+        <li><strong>Key idea:</strong> Marketing is NOT just advertising — it is everything from product design to after-sale service.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 2. Marketing Process -->
+  <div class="topic">
+    <div class="topic-header" onclick="toggle(this)">
+      <span class="topic-num">1.2</span>
+      <span class="topic-title">The Marketing Process</span>
+      <span class="topic-arrow">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="def">A 5-step model that starts with understanding the marketplace and ends with capturing value back from customers.</div>
+      <ul class="points">
+        <li><strong>Step 1:</strong> Understand the marketplace & customer needs/wants.</li>
+        <li><strong>Step 2:</strong> Design a customer-driven marketing strategy (STP).</li>
+        <li><strong>Step 3:</strong> Construct an integrated marketing program (4Ps).</li>
+        <li><strong>Step 4:</strong> Build profitable customer relationships (CRM).</li>
+        <li><strong>Step 5:</strong> Capture value from customers — profit, loyalty, equity.</li>
+      </ul>
+      <div class="box">Steps 1–4 = <strong>Creating value</strong>. Step 5 = <strong>Capturing value</strong>.</div>
+    </div>
+  </div>
+
+  <!-- 3. Core Marketing Concepts -->
+  <div class="topic">
+    <div class="topic-header" onclick="toggle(this)">
+      <span class="topic-num">1.3</span>
+      <span class="topic-title">Core Marketing Concepts</span>
+      <span class="topic-arrow">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="def">Fundamental ideas that form the foundation of marketing thinking.</div>
+      <ul class="points">
+        <li><strong>Needs:</strong> Basic human requirements (food, shelter, affection).</li>
+        <li><strong>Wants:</strong> Needs shaped by culture and personality (e.g., need food → want a burger).</li>
+        <li><strong>Demands:</strong> Wants backed by buying power.</li>
+        <li><strong>Market Offerings:</strong> Products, services, experiences to satisfy needs/wants.</li>
+        <li><strong>Value & Satisfaction:</strong> Customer's perception of benefits vs. costs.</li>
+        <li><strong>Exchange & Relationships:</strong> Getting desired object by offering something in return.</li>
+        <li><strong>Markets:</strong> Set of actual and potential buyers of a product.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 4. Marketplace & Customer Needs -->
+  <div class="topic">
+    <div class="topic-header" onclick="toggle(this)">
+      <span class="topic-num">1.4</span>
+      <span class="topic-title">Understanding the Marketplace & Customer Needs</span>
+      <span class="topic-arrow">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="def">Understanding the 5 types of customer needs is essential before building any marketing strategy.</div>
+      <ul class="points">
+        <li><strong>Stated needs:</strong> What the customer says they want.</li>
+        <li><strong>Real needs:</strong> What they actually mean.</li>
+        <li><strong>Unstated needs:</strong> What they expect but don't mention.</li>
+        <li><strong>Delight needs:</strong> Unexpected extras that please.</li>
+        <li><strong>Secret needs:</strong> What they won't say (status, ego).</li>
+      </ul>
+      <div class="sub-label">Customer Value Triad</div>
+      <div class="tag-row">
+        <span class="tag red">Quality</span>
+        <span class="tag red">Service</span>
+        <span class="tag red">Price</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Marketing Management Orientations -->
+  <div class="topic">
+    <div class="topic-header" onclick="toggle(this)">
+      <span class="topic-num">1.5</span>
+      <span class="topic-title">Marketing Management Orientations</span>
+      <span class="topic-arrow">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="def">Five philosophies that guide how organizations approach marketing and business.</div>
+      <ul class="points">
+        <li><strong>Production Concept:</strong> Consumers prefer cheap, widely available products. Focus: efficiency.</li>
+        <li><strong>Product Concept:</strong> Consumers prefer best quality/features. Focus: product improvement (risk: marketing myopia).</li>
+        <li><strong>Selling Concept:</strong> Consumers won't buy unless pushed. Focus: aggressive selling.</li>
+        <li><strong>Marketing Concept:</strong> Know and satisfy target customer better than competitors. Focus: customer needs.</li>
+        <li><strong>Societal Marketing Concept:</strong> Balance company profits, customer wants, and society's well-being.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 6. Marketing Functions -->
+  <div class="topic">
+    <div class="topic-header" onclick="toggle(this)">
+      <span class="topic-num">1.6</span>
+      <span class="topic-title">Marketing Functions</span>
+      <span class="topic-arrow">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="def">The key activities performed by marketing to connect producers with consumers.</div>
+      <ul class="points">
+        <li><strong>Buying:</strong> Purchasing goods for resale.</li>
+        <li><strong>Selling:</strong> Promoting and distributing products.</li>
+        <li><strong>Transportation:</strong> Moving goods from production to consumer.</li>
+        <li><strong>Storage/Warehousing:</strong> Holding goods until needed.</li>
+        <li><strong>Standardization & Grading:</strong> Setting and maintaining product standards.</li>
+        <li><strong>Financing:</strong> Providing credit to buyers and sellers.</li>
+        <li><strong>Risk-bearing:</strong> Handling losses due to damage, theft, price changes.</li>
+        <li><strong>Market Information:</strong> Collecting data on consumers and competitors.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 7. Marketing vs Selling -->
+  <div class="topic">
+    <div class="topic-header" onclick="toggle(this)">
+      <span class="topic-num">1.7</span>
+      <span class="topic-title">Difference Between Marketing and Selling</span>
+      <span class="topic-arrow">▼</span>
+    </div>
+    <div class="topic-body">
+      <table>
+        <tr><th>Marketing</th><th>Selling</th></tr>
+        <tr><td>Starts with customer needs</td><td>Starts with the product</td></tr>
+        <tr><td>Long-term relationship focus</td><td>Short-term transaction focus</td></tr>
+        <tr><td>Pull strategy — attract customers</td><td>Push strategy — push product out</td></tr>
+        <tr><td>Profit through customer satisfaction</td><td>Profit through sales volume</td></tr>
+        <tr><td>Broader process (4Ps)</td><td>One part of marketing mix</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- 8. Changing Marketing Landscape -->
+  <div class="topic">
+    <div class="topic-header" onclick="toggle(this)">
+      <span class="topic-num">1.8</span>
+      <span class="topic-title">The Changing Marketing Landscape</span>
+      <span class="topic-arrow">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="def">Major forces reshaping how marketing is done in the modern world.</div>
+      <ul class="points">
+        <li><strong>Digital Age / Internet:</strong> E-commerce, social media, online marketing explode.</li>
+        <li><strong>Globalization:</strong> Companies market across borders; global competition increases.</li>
+        <li><strong>Ethics & Social Responsibility:</strong> Sustainable, ethical marketing demanded by consumers.</li>
+        <li><strong>Not-for-profit Marketing:</strong> Nonprofits, governments also use marketing.</li>
+        <li><strong>Big Data & AI:</strong> Data-driven decisions replace intuition.</li>
+        <li><strong>Customer Empowerment:</strong> Consumers are more informed and have more power.</li>
+      </ul>
+    </div>
+  </div>
+
+</section>
+
+<!-- ═══════════════════════ CHAPTER 2 ═══════════════════════ -->
+<section class="chapter" id="ch2">
+  <div class="chapter-header">
+    <div class="chapter-num">02</div>
+    <div class="chapter-title">Company Strategy & Marketing</div>
+  </div>
+
+  <div class="topic">
+    <div class="topic-header" onclick="toggle(this)">
+      <span class="topic-num">2.1</span>
+      <span class="topic-title">Strategic Planning</span>
+      <span class="topic-arrow">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="def">The process of developing and maintaining a fit between the organization's goals and its changing marketing opportunities.</div>
+      <ul class="points">
+        <li>Involves setting a clear <strong>mission</strong>, objectives, and goals.</li>
+        <li>Allocates resources across business units (SBUs).</li>
+        <li>Defines long-term direction for the organization.</li>
+        <li>Done at <strong>corporate</strong>, <strong>business unit</strong>, and <strong>functional</strong> levels.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="topic">
+    <div class="topic-header" onclick="toggle(this)">
+      <span class="topic-num">2.2</span>
+      <span class="topic-title">Steps in Strategic Planning</span>
+      <span class="topic-arrow">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="def">A structured sequence from mission definition to action plan execution.</div>
+      <ul class="points">
+        <li><strong>Step 1 – Define Mission:</strong> Clear statement of what the company wants to accomplish.</li>
+        <li><strong>Step 2 – Set Objectives & Goals:</strong> Supporting goals — profit, sales growth, market share.</li>
+        <li><strong>Step 3 – Design Business Portfolio:</strong> Decide which businesses/products to invest in (BCG).</li>
+        <li><strong>Step 4 – Plan Functional Strategies:</strong> Marketing, finance, HR plans support business strategy.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="topic">
+    <div class="topic-header" onclick="toggle(this)">
+      <span class="topic-num">2.3</span>
+      <span class="topic-title">BCG Matrix (Business Portfolio)</span>
+      <span class="topic-arrow">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="def">The Boston Consulting Group Matrix classifies SBUs based on market growth rate and relative market share.</div>
+      <table>
+        <tr><th>Quadrant</th><th>Growth</th><th>Share</th><th>Strategy</th></tr>
+        <tr><td>⭐ Stars</td><td>High</td><td>High</td><td>Invest heavily</td></tr>
+        <tr><td>🐄 Cash Cows</td><td>Low</td><td>High</td><td>Milk profits</td></tr>
+        <tr><td>❓ Question Marks</td><td>High</td><td>Low</td><td>Invest or divest</td></tr>
+        <tr><td>🐕 Dogs</td><td>Low</td><td>Low</td><td>Divest/phase out</td></tr>
+      </table>
+      <div class="box"><strong>Ansoff Matrix</strong> (growth strategies): Market Penetration → Market Development → Product Development → Diversification.</div>
+    </div>
+  </div>
+
+  <div class="topic">
+    <div class="topic-header" onclick="toggle(this)">
+      <span class="topic-num">2.4</span>
+      <span class="topic-title">Planning Marketing — Partnering to Build Relationships</span>
+      <span class="topic-arrow">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="def">Marketing doesn't work alone — it requires value-chain partnerships internally and externally.</div>
+      <ul class="points">
+        <li><strong>Value Chain:</strong> All departments (R&D, production, sales) must work together to deliver value.</li>
+        <li><strong>Value Delivery Network:</strong> Company + suppliers + distributors + customers.</li>
+        <li><strong>Internal partnerships:</strong> Cross-functional teamwork within the company.</li>
+        <li><strong>External partnerships:</strong> Suppliers, channel partners, strategic alliances.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="topic">
+    <div class="topic-header" onclick="toggle(this)">
+      <span class="topic-num">2.5</span>
+      <span class="topic-title">Marketing Mix — 4Ps (IMP)</span>
+      <span class="topic-arrow">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="def">The set of tactical marketing tools — Product, Price, Place, Promotion — to produce the desired response in the target market.</div>
+      <ul class="points">
+        <li><strong>Product:</strong> Goods/services offered (features, quality, branding, packaging).</li>
+        <li><strong>Price:</strong> Amount charged — list price, discounts, payment terms.</li>
+        <li><strong>Place (Distribution):</strong> How the product reaches the customer — channels, coverage, logistics.</li>
+        <li><strong>Promotion:</strong> Communicating value — advertising, PR, sales promotion, personal selling.</li>
+      </ul>
+      <div class="sub-label">Customer-side 4Cs equivalent</div>
+      <div class="tag-row">
+        <span class="tag gold">Customer Solution</span>
+        <span class="tag gold">Customer Cost</span>
+        <span class="tag gold">Convenience</span>
+        <span class="tag gold">Communication</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic">
+    <div class="topic-header" onclick="toggle(this)">
+      <span class="topic-num">2.6</span>
+      <span class="topic-title">Marketing Efforts</span>
+      <span class="topic-arrow">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="def">Coordinated activities that implement the marketing strategy across all 4Ps.</div>
+      <ul class="points">
+        <li>Includes designing the product, setting prices, selecting channels, and running promotions.</li>
+        <li>Must be <strong>integrated</strong> — all efforts sending a consistent message.</li>
+        <li>Must be <strong>customer-focused</strong> — driven by target market needs.</li>
+        <li>Evaluated by <strong>ROI</strong> — return on marketing investment.</li>
+      </ul>
+    </div>
+  </div>
+
+</section>
+
+<!-- ═══════════════════════ CHAPTER 3 ═══════════════════════ -->
+<section class="chapter" id="ch3">
+  <div class="chapter-header">
+    <div class="chapter-num">03</div>
+    <div class="chapter-title">The Marketing Environment</div>
+  </div>
+
+  <div class="topic">
+    <div class="topic-header" onclick="toggle(this)">
+      <span class="topic-num">3.1</span>
+      <span class="topic-title">Micro Environment (Actors)</span>
+      <span class="topic-arrow">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="def">Forces close to the company that affect its ability to serve customers — within the company's influence.</div>
+      <ul class="points">
+        <li><strong>The Company:</strong> Internal departments — R&D, finance, HR, operations.</li>
+        <li><strong>Suppliers:</strong> Provide resources; supply problems affect marketing.</li>
+        <li><strong>Marketing Intermediaries:</strong> Resellers, distributors, logistics firms, marketing agencies.</li>
+        <li><strong>Customers:</strong> 5 markets — consumer, business, reseller, government, international.</li>
+        <li><strong>Competitors:</strong> Others vying for same customers.</li>
+        <li><strong>Publics:</strong> Financial publics, media, government, citizen-action, general, internal publics.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="topic">
+    <div class="topic-header" onclick="toggle(this)">
+      <span class="topic-num">3.2</span>
+      <span class="topic-title">Macro Environment (DESTPC)</span>
+      <span class="topic-arrow">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="def">Larger societal forces that affect the micro environment — largely uncontrollable by the company.</div>
+      <ul class="points">
+        <li><strong>Demographic:</strong> Study of human populations — size, density, age, gender, occupation. Baby boomers, Gen Z are key segments.</li>
+        <li><strong>Economic:</strong> Factors affecting consumer purchasing power — income levels, economic cycles, inflation.</li>
+        <li><strong>Natural:</strong> Natural resources, raw material shortages, pollution, climate change — growing importance.</li>
+        <li><strong>Technological:</strong> New technologies create new markets and products; also destroy old ones (creative destruction).</li>
+        <li><strong>Political/Legal:</strong> Laws, government agencies, pressure groups that limit or direct companies.</li>
+        <li><strong>Cultural:</strong> Values, perceptions, preferences, beliefs shaped by society. Core vs. secondary beliefs.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="topic">
+    <div class="topic-header" onclick="toggle(this)">
+      <span class="topic-num">3.3</span>
+      <span class="topic-title">Responding to the Marketing Environment</span>
+      <span class="topic-arrow">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="def">Three approaches companies take when facing environmental forces.</div>
+      <ul class="points">
+        <li><strong>Proactive:</strong> Taking aggressive action to affect forces in the environment. Lobbying, media campaigns, influencing trends. Most powerful approach.</li>
+        <li><strong>Reactive:</strong> Adapting to environmental changes after they occur. Safer but slower response.</li>
+        <li><strong>Uncontrollable:</strong> Some forces (natural disasters, economic crashes) cannot be controlled — companies must simply adapt or absorb the impact.</li>
+      </ul>
+      <div class="box">Best companies are <strong>proactive</strong> — they shape the environment rather than just reacting to it.</div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ═══════════════════════ CHAPTER 4 ═══════════════════════ -->
+<section class="chapter" id="ch4">
+  <div class="chapter-header">
+    <div class="chapter-num">04</div>
+    <div class="chapter-title">Consumer Markets & Buyer Behaviour</div>
+  </div>
+
+  <div class="topic">
+    <div class="topic-header" onclick="toggle(this)">
+      <span class="topic-num">4.1</span>
+      <span class="topic-title">Consumer Behaviour</span>
+      <span class="topic-arrow">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="def">The buying behaviour of final consumers — individuals and households who buy for personal consumption.</div>
+      <ul class="points">
+        <li>Forms the consumer market — all individuals/households buying for personal use.</li>
+        <li>Central question: How do consumers respond to marketing stimuli?</li>
+        <li>Understanding behaviour = <strong>competitive advantage</strong>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="topic">
+    <div class="topic-header" onclick="toggle(this)">
+      <span class="topic-num">4.2</span>
+      <span class="topic-title">Model of Consumer Behaviour</span>
+      <span class="topic-arrow">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="def">The stimulus-response model: marketing & other stimuli → buyer's black box → buyer responses.</div>
+      <ul class="points">
+        <li><strong>Stimuli (Input):</strong> Marketing (4Ps) + Other (economic, tech, cultural, political).</li>
+        <li><strong>Black Box:</strong> Buyer's characteristics + buyer decision process — what happens inside the consumer's mind.</li>
+        <li><strong>Responses (Output):</strong> Product/brand choice, dealer choice, purchase timing, purchase amount.</li>
+      </ul>
+      <div class="box">Marketers cannot see inside the black box — they infer from observable inputs and outputs.</div>
+    </div>
+  </div>
+
+  <div class="topic">
+    <div class="topic-header" onclick="toggle(this)">
+      <span class="topic-num">4.3</span>
+      <span class="topic-title">Characteristics Affecting Consumer Behaviour</span>
+      <span class="topic-arrow">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="def">Four major categories of factors that influence how and why consumers buy.</div>
+      <div class="sub-label">Cultural Factors</div>
+      <ul class="points">
+        <li><strong>Culture:</strong> Most basic cause of wants and behaviour; learned values from society.</li>
+        <li><strong>Subculture:</strong> Groups sharing value systems (nationality, religion, race, region).</li>
+        <li><strong>Social Class:</strong> Relatively permanent divisions in society (upper, middle, lower).</li>
+      </ul>
+      <div class="sub-label">Social Factors</div>
+      <ul class="points">
+        <li><strong>Reference Groups:</strong> Membership groups, aspirational groups, dissociative groups.</li>
+        <li><strong>Family:</strong> Most important buying influence — family life cycle matters.</li>
+        <li><strong>Roles & Status:</strong> Position in groups; people buy products that reflect their role/status.</li>
+      </ul>
+      <div class="sub-label">Personal Factors</div>
+      <ul class="points">
+        <li><strong>Age & Life-cycle:</strong> Tastes change with age.</li>
+        <li><strong>Occupation:</strong> Blue-collar vs. white-collar consumption differs.</li>
+        <li><strong>Economic Situation:</strong> Disposable income affects purchasing.</li>
+        <li><strong>Lifestyle:</strong> AIO — Activities, Interests, Opinions (psychographics).</li>
+        <li><strong>Personality & Self-concept:</strong> Unique traits affecting buying patterns.</li>
+      </ul>
+      <div class="sub-label">Psychological Factors</div>
+      <ul class="points">
+        <li><strong>Motivation:</strong> Maslow's hierarchy — physiological → safety → social → esteem → self-actualization.</li>
+        <li><strong>Perception:</strong> How people select, organize, interpret information.</li>
+        <li><strong>Learning:</strong> Behaviour changes from experience.</li>
+        <li><strong>Beliefs & Attitudes:</strong> Descriptive thoughts + evaluations toward objects.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="topic">
+    <div class="topic-header" onclick="toggle(this)">
+      <span class="topic-num">4.4</span>
+      <span class="topic-title">The Buyer Decision Process</span>
+      <span class="topic-arrow">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="def">A five-stage process consumers go through when making a purchase decision.</div>
+      <ul class="points">
+        <li><strong>Stage 1 – Need Recognition:</strong> Buyer recognizes a problem/need triggered by internal or external stimuli.</li>
+        <li><strong>Stage 2 – Information Search:</strong> Consumer seeks more information — personal, commercial, public, experiential sources.</li>
+        <li><strong>Stage 3 – Evaluation of Alternatives:</strong> How consumer processes info to choose among brands; considers attributes.</li>
+        <li><strong>Stage 4 – Purchase Decision:</strong> Consumer buys preferred brand — influenced by others' attitudes and unexpected situations.</li>
+        <li><strong>Stage 5 – Post-purchase Behaviour:</strong> Satisfied = repeat purchase + loyalty. Dissatisfied = returns/complaints. Cognitive dissonance may occur.</li>
+      </ul>
+      <div class="box"><strong>Cognitive Dissonance:</strong> Buyer discomfort after purchase — feeling they made the wrong choice. Marketers should reassure buyers after the sale.</div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ═══════════════════════ CHAPTER 5 ═══════════════════════ -->
+<section class="chapter" id="ch5">
+  <div class="chapter-header">
+    <div class="chapter-num">05</div>
+    <div class="chapter-title">Market Segmentation</div>
+  </div>
+
+  <div class="topic">
+    <div class="topic-header" onclick="toggle(this)">
+      <span class="topic-num">5.1</span>
+      <span class="topic-title">Segmentation</span>
+      <span class="topic-arrow">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="def">Market segmentation is dividing a market into distinct groups of buyers who have different needs, characteristics, or behaviours and who might require separate products or marketing programs.</div>
+      <ul class="points">
+        <li>No single market offering can satisfy everyone — segmentation enables targeting.</li>
+        <li>A <strong>market segment</strong> is a group of consumers who respond similarly to marketing efforts.</li>
+        <li>After segmenting → <strong>Targeting</strong> (select segments) → <strong>Positioning</strong> (occupy a clear place in consumer's mind).</li>
+      </ul>
+      <div class="tag-row">
+        <span class="tag red">Segmentation</span>
+        <span class="tag red">Targeting</span>
+        <span class="tag red">Positioning</span>
+        <span class="tag">= STP Framework</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic">
+    <div class="topic-header" onclick="toggle(this)">
+      <span class="topic-num">5.2</span>
+      <span class="topic-title">Bases of Segmentation</span>
+      <span class="topic-arrow">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="def">The different variables used to divide a market into distinct segments.</div>
+      <div class="sub-label">Geographic</div>
+      <ul class="points">
+        <li>Divide by world region, country, country region, city, density (urban/rural), climate.</li>
+        <li>Example: Hot drinks marketed more in cold regions.</li>
+      </ul>
+      <div class="sub-label">Demographic</div>
+      <ul class="points">
+        <li><strong>Age & Life-cycle:</strong> Infant, teen, adult, senior markets differ vastly.</li>
+        <li><strong>Gender:</strong> Male vs. female preferences — clothing, grooming, magazines.</li>
+        <li><strong>Income:</strong> Luxury vs. budget markets.</li>
+        <li><strong>Occupation, Education, Religion, Race, Generation:</strong> Further slices.</li>
+        <li>Most popular basis — easy to measure.</li>
+      </ul>
+      <div class="sub-label">Psychographic</div>
+      <ul class="points">
+        <li>Divides by social class, lifestyle, or personality characteristics.</li>
+        <li>People in same demographic group may have very different psychographic profiles.</li>
+      </ul>
+      <div class="sub-label">Behavioural</div>
+      <ul class="points">
+        <li><strong>Occasions:</strong> Regular vs. special (Valentine's Day chocolate).</li>
+        <li><strong>Benefits Sought:</strong> Quality, economy, speed, service.</li>
+        <li><strong>User Status:</strong> Non-user, ex-user, potential, first-time, regular user.</li>
+        <li><strong>Usage Rate:</strong> Light, medium, heavy users.</li>
+        <li><strong>Loyalty Status:</strong> Hard-core, split, shifting, switchers.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="topic">
+    <div class="topic-header" onclick="toggle(this)">
+      <span class="topic-num">5.3</span>
+      <span class="topic-title">Criteria for Effective Segmentation</span>
+      <span class="topic-arrow">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="def">For segmentation to be useful, segments must meet five key criteria — often remembered as MADAS.</div>
+      <ul class="points">
+        <li><strong>Measurable:</strong> Size, purchasing power, and profiles of segments can be measured.</li>
+        <li><strong>Accessible:</strong> Segments can be effectively reached and served through marketing programs.</li>
+        <li><strong>Differentiable:</strong> Segments are conceptually distinguishable and respond differently to different marketing mixes.</li>
+        <li><strong>Actionable:</strong> Effective programs can be designed to attract and serve the segments.</li>
+        <li><strong>Substantial:</strong> Segments are large and profitable enough to serve — worth pursuing.</li>
+      </ul>
+      <div class="box">Memory tip: <strong>MADAS</strong> — Measurable, Accessible, Differentiable, Actionable, Substantial.</div>
+    </div>
+  </div>
+
+</section>
+
+</main>
+
+<footer>BBA 1204 — Introduction to Marketing &nbsp;|&nbsp; BAUST &nbsp;|&nbsp; Study Guide</footer>
+
+<script>
+  function toggle(header) {
+    const topic = header.parentElement;
+    topic.classList.toggle('open');
+  }
+
+  function scrollTo(id) {
+    document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.querySelectorAll('.ch-btn').forEach(b => b.classList.remove('active'));
+    const map = { ch1: 0, ch2: 1, ch3: 2, ch4: 3, ch5: 4 };
+    document.querySelectorAll('.ch-btn')[map[id]].classList.add('active');
+  }
+
+  // Open first topic of each chapter by default
+  document.querySelectorAll('.chapter').forEach(ch => {
+    const first = ch.querySelector('.topic');
+    if (first) first.classList.add('open');
+  });
+</script>
+</body>
+</html>
